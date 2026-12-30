@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Global AI & Software</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #26334d}
+.logo{font-size:26px;font-weight:bold;color:#91a4ff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{text-align:center;padding:75px 20px;background:radial-gradient(#263966,#080d19)}
+h1{font-size:45px;line-height:1.2}
+h1 span{color:#91a4ff}
+p{color:#b4bfd3}
+.search{display:flex;max-width:500px;margin:25px auto;gap:8px}
+input{flex:1;min-width:0;padding:15px;border-radius:8px;border:0}
+button{padding:15px;background:#7188ff;color:white;border:0;border-radius:8px;font-weight:bold}
+section{padding:35px 7%}
+h2{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.card{background:#141f35;border:1px solid #293958;padding:20px;border-radius:12px}
+.card h3{margin-top:0}
+.card a{color:#9cafff}
+footer{text-align:center;padding:30px;color:#9ba8c0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXORA.</div>
+<nav><a href="#categories">Explore</a><a href="#tools">Tools</a></nav>
+</header>
+
+<div class="hero">
+<p>GLOBAL AI & SOFTWARE INTELLIGENCE</p>
+<h1>Find the right tools.<br><span>Make smarter choices.</span></h1>
+<p>Discover and compare technology from around the world.</p>
+<div class="search">
+<input id="search" placeholder="Search AI tools or software">
+<button onclick="findTools()">Search</button>
+</div>
+</div>
+
+<section id="categories">
+<h2>Explore categories</h2>
+<div class="grid">
+<div class="card">✦ AI Assistants</div>
+<div class="card">✎ Writing</div>
+<div class="card">▣ Design</div>
+<div class="card">⌘ Productivity</div>
+<div class="card">◈ Marketing</div>
+<div class="card">⚙ Development</div>
+</div>
+</section>
+
+<section id="tools">
+<h2>Discover popular tools</h2>
+<div class="grid">
+<div class="card">
+<h3>ChatGPT</h3>
+<p>AI assistant for ideas, writing and research.</p>
+<a href="https://chatgpt.com/">Explore ↗</a>
+</div>
+<div class="card">
+<h3>Canva</h3>
+<p>Design and create visual content.</p>
+<a href="https://www.canva.com/">Explore ↗</a>
+</div>
+<div class="card">
+<h3>Notion</h3>
+<p>Organize projects and information.</p>
+<a href="https://www.notion.com/">Explore ↗</a>
+</div>
+<div class="card">
+<h3>Midjourney</h3>
+<p>Create images using artificial intelligence.</p>
+<a href="https://www.midjourney.com/">Explore ↗</a>
+</div>
+</div>
+</section>
+
+<footer>
+<strong>NEXORA</strong>
+<p>Discover. Compare. Choose smarter.</p>
+© 2026 NEXORA
+</footer>
+
+<script>
+function findTools(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#tools .card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";
+});
+document.getElementById("tools").scrollIntoView();
+}
+</script>
+</body>
+</html>

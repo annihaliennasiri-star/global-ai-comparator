@@ -1,100 +1,174 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Global AI & Software</title>
+<title>INYADA | Smart Choice</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #26334d}
-.logo{font-size:26px;font-weight:bold;color:#91a4ff}
-nav a{color:white;text-decoration:none;margin-left:15px}
-.hero{text-align:center;padding:75px 20px;background:radial-gradient(#263966,#080d19)}
-h1{font-size:45px;line-height:1.2}
-h1 span{color:#91a4ff}
-p{color:#b4bfd3}
-.search{display:flex;max-width:500px;margin:25px auto;gap:8px}
-input{flex:1;min-width:0;padding:15px;border-radius:8px;border:0}
-button{padding:15px;background:#7188ff;color:white;border:0;border-radius:8px;font-weight:bold}
-section{padding:35px 7%}
-h2{font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.card{background:#141f35;border:1px solid #293958;padding:20px;border-radius:12px}
-.card h3{margin-top:0}
-.card a{color:#9cafff}
-footer{text-align:center;padding:30px;color:#9ba8c0}
+body{
+ margin:0;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #202b40;
+}
+.logo{font-size:27px;font-weight:bold;color:#91a4ff}
+.hero{text-align:center;padding:65px 20px 35px}
+h1{font-size:42px;margin-bottom:12px}
+.hero p{color:#aebbd2;font-size:17px}
+main{max-width:850px;margin:auto;padding:20px}
+.panel{
+ background:#141f35;
+ border:1px solid #293958;
+ border-radius:16px;
+ padding:25px;
+ margin-bottom:25px;
+}
+label{display:block;margin:18px 0 8px}
+select,button{
+ width:100%;
+ padding:15px;
+ border-radius:9px;
+ font-size:16px;
+}
+select{
+ background:#0c1528;
+ color:white;
+ border:1px solid #425477;
+}
+button{
+ margin-top:22px;
+ border:0;
+ background:#7188ff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#526ce8}
+.result{
+ display:none;
+ background:#101b30;
+ border:1px solid #7188ff;
+ border-radius:12px;
+ padding:20px;
+ margin-top:20px;
+}
+.result h3{color:#91a4ff}
+.small{font-size:12px;color:#8998b2;text-align:center}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">NEXORA.</div>
-<nav><a href="#categories">Explore</a><a href="#tools">Tools</a></nav>
+ <div class="logo">INYADA</div>
+ <div>SMART COMPARISON</div>
 </header>
 
-<div class="hero">
-<p>GLOBAL AI & SOFTWARE INTELLIGENCE</p>
-<h1>Find the right tools.<br><span>Make smarter choices.</span></h1>
-<p>Discover and compare technology from around the world.</p>
-<div class="search">
-<input id="search" placeholder="Search AI tools or software">
-<button onclick="findTools()">Search</button>
-</div>
-</div>
-
-<section id="categories">
-<h2>Explore categories</h2>
-<div class="grid">
-<div class="card">✦ AI Assistants</div>
-<div class="card">✎ Writing</div>
-<div class="card">▣ Design</div>
-<div class="card">⌘ Productivity</div>
-<div class="card">◈ Marketing</div>
-<div class="card">⚙ Development</div>
-</div>
+<section class="hero">
+ <h1>Don't just compare.<br>Choose smarter.</h1>
+ <p>Encuentra la herramienta adecuada para lo que necesitas.</p>
 </section>
 
-<section id="tools">
-<h2>Discover popular tools</h2>
-<div class="grid">
-<div class="card">
-<h3>ChatGPT</h3>
-<p>AI assistant for ideas, writing and research.</p>
-<a href="https://chatgpt.com/">Explore ↗</a>
-</div>
-<div class="card">
-<h3>Canva</h3>
-<p>Design and create visual content.</p>
-<a href="https://www.canva.com/">Explore ↗</a>
-</div>
-<div class="card">
-<h3>Notion</h3>
-<p>Organize projects and information.</p>
-<a href="https://www.notion.com/">Explore ↗</a>
-</div>
-<div class="card">
-<h3>Midjourney</h3>
-<p>Create images using artificial intelligence.</p>
-<a href="https://www.midjourney.com/">Explore ↗</a>
-</div>
-</div>
-</section>
+<main>
+ <div class="panel">
+  <h2>¿Qué necesitas resolver?</h2>
 
-<footer>
-<strong>NEXORA</strong>
-<p>Discover. Compare. Choose smarter.</p>
-© 2026 NEXORA
-</footer>
+  <label>Tu objetivo</label>
+  <select id="goal">
+   <option value="writing">Escribir, investigar o estudiar</option>
+   <option value="design">Diseño e imágenes</option>
+   <option value="business">Gestionar un negocio</option>
+   <option value="automation">Automatizar tareas</option>
+   <option value="website">Crear una página web</option>
+  </select>
+
+  <label>¿Cuánto quieres gastar al mes?</label>
+  <select id="budget">
+   <option value="0">Gratis</option>
+   <option value="15">Hasta 15 €</option>
+   <option value="30">Hasta 30 €</option>
+   <option value="100">Más de 30 €</option>
+  </select>
+
+  <label>¿Qué es lo más importante?</label>
+  <select id="priority">
+   <option value="easy">Que sea fácil de utilizar</option>
+   <option value="power">Que tenga más funciones</option>
+   <option value="value">La mejor relación calidad-precio</option>
+  </select>
+
+  <button onclick="recommend()">ENCONTRAR MI MEJOR OPCIÓN</button>
+
+  <div class="result" id="result"></div>
+ </div>
+
+ <p class="small">
+ INYADA · Compare with purpose. Choose with intelligence.
+ </p>
+</main>
 
 <script>
-function findTools(){
-let q=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll("#tools .card").forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";
-});
-document.getElementById("tools").scrollIntoView();
+const tools = {
+ writing:[
+  ["ChatGPT","Asistente para escribir, investigar y resolver tareas.","https://chatgpt.com"],
+  ["Claude","Asistente de IA para textos y análisis.","https://claude.ai"],
+  ["Gemini","Asistente de IA de Google.","https://gemini.google.com"]
+ ],
+ design:[
+  ["Canva","Diseño sencillo para imágenes y presentaciones.","https://www.canva.com"],
+  ["Adobe Express","Diseño y creación de contenido.","https://www.adobe.com/express/"],
+  ["Figma","Diseño de interfaces y proyectos visuales.","https://www.figma.com"]
+ ],
+ business:[
+  ["Notion","Organización de proyectos y trabajo.","https://www.notion.com"],
+  ["Trello","Gestión visual de tareas.","https://trello.com"],
+  ["ClickUp","Gestión de proyectos y equipos.","https://clickup.com"]
+ ],
+ automation:[
+  ["Make","Automatización de procesos.","https://www.make.com"],
+  ["Zapier","Conexión entre aplicaciones.","https://zapier.com"],
+  ["n8n","Automatización de flujos de trabajo.","https://n8n.io"]
+ ],
+ website:[
+  ["WordPress","Creación y gestión de páginas web.","https://wordpress.org"],
+  ["Wix","Creación de páginas web.","https://www.wix.com"],
+  ["Webflow","Diseño y desarrollo web visual.","https://webflow.com"]
+ ]
+};
+
+function recommend(){
+ const goal=document.getElementById("goal").value;
+ const budget=document.getElementById("budget").value;
+ const priority=document.getElementById("priority").value;
+ const options=tools[goal];
+ const result=document.getElementById("result");
+
+ let reason={
+  easy:"Opciones conocidas y sencillas para empezar.",
+  power:"Alternativas que ofrecen distintas funciones.",
+  value:"Compara sus planes gratuitos y de pago antes de elegir."
+ };
+
+ result.innerHTML=
+  "<h3>Tus opciones recomendadas</h3>"+
+  options.map((item,i)=>
+   "<p><b>"+(i+1)+". "+item[0]+"</b><br>"+
+   item[1]+"<br><a style='color:#91a4ff' href='"+item[2]+"' target='_blank'>Visitar web oficial</a></p>"
+  ).join("")+
+  "<hr><p><b>Por qué aparecen:</b> "+reason[priority]+"</p>"+
+  "<p><b>Tu presupuesto:</b> "+(budget==="0"?"Gratis":"Hasta "+budget+" € al mes")+"</p>"+
+  "<p>Revisa los precios y condiciones actuales antes de contratar.</p>";
+
+ result.style.display="block";
 }
 </script>
+
 </body>
 </html>

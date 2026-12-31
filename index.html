@@ -1,174 +1,91 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INYADA | Smart Choice</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#080d19;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #202b40;
-}
-.logo{font-size:27px;font-weight:bold;color:#91a4ff}
-.hero{text-align:center;padding:65px 20px 35px}
-h1{font-size:42px;margin-bottom:12px}
-.hero p{color:#aebbd2;font-size:17px}
-main{max-width:850px;margin:auto;padding:20px}
-.panel{
- background:#141f35;
- border:1px solid #293958;
- border-radius:16px;
- padding:25px;
- margin-bottom:25px;
-}
-label{display:block;margin:18px 0 8px}
-select,button{
- width:100%;
- padding:15px;
- border-radius:9px;
- font-size:16px;
-}
-select{
- background:#0c1528;
- color:white;
- border:1px solid #425477;
-}
-button{
- margin-top:22px;
- border:0;
- background:#7188ff;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-button:hover{background:#526ce8}
-.result{
- display:none;
- background:#101b30;
- border:1px solid #7188ff;
- border-radius:12px;
- padding:20px;
- margin-top:20px;
-}
-.result h3{color:#91a4ff}
-.small{font-size:12px;color:#8998b2;text-align:center}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiMatch — Data-Driven Decision Engine for Software, Travel & Finance</title>
+  <meta name="description" content="Stop overpaying. OptiMatch calculates the exact software, travel, and financial tools tailored to your real usage, skill level, and budget." />
+  <script src="https://tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
 
-<header>
- <div class="logo">INYADA</div>
- <div>SMART COMPARISON</div>
-</header>
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="./" class="text-2xl font-extrabold tracking-tight text-white">
+        OPTI<span class="text-blue-500">MATCH</span>.
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+        <a href="software-ai/" class="text-white hover:text-blue-400 transition">AI & Software</a>
+        <span class="cursor-not-allowed opacity-50">Flights & Travel (Soon)</span>
+        <span class="cursor-not-allowed opacity-50">Housing & Finance (Soon)</span>
+      </nav>
+      <a href="software-ai/" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+        Launch Calculator
+      </a>
+    </div>
+  </header>
 
-<section class="hero">
- <h1>Don't just compare.<br>Choose smarter.</h1>
- <p>Encuentra la herramienta adecuada para lo que necesitas.</p>
-</section>
+  <!-- Hero -->
+  <main class="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center">
+    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-6">
+      Independent Decision Intelligence
+    </span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+      Stop overpaying for tools <br class="hidden md:block" />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">you barely use.</span>
+    </h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
+      Most comparison sites push the highest-paying ads. OptiMatch analyzes your technical experience, real usage frequency, and budget to calculate your highest-ROI match.
+    </p>
 
-<main>
- <div class="panel">
-  <h2>¿Qué necesitas resolver?</h2>
+    <!-- Verticals Grid -->
+    <div class="grid md:grid-cols-3 gap-6 text-left mt-12">
+      <!-- Active Vertical -->
+      <a href="software-ai/" class="group block p-6 rounded-2xl bg-slate-900 border border-blue-500/40 hover:border-blue-400 transition shadow-lg shadow-blue-950/20">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded">Live Engine</span>
+          <span class="text-blue-400 group-hover:translate-x-1 transition">→</span>
+        </div>
+        <h2 class="text-xl font-bold text-white mb-2">AI & SaaS Stack Builder</h2>
+        <p class="text-sm text-slate-400">Calculate real annual costs, hidden free-tier limits, and skill-matched AI software.</p>
+      </a>
 
-  <label>Tu objetivo</label>
-  <select id="goal">
-   <option value="writing">Escribir, investigar o estudiar</option>
-   <option value="design">Diseño e imágenes</option>
-   <option value="business">Gestionar un negocio</option>
-   <option value="automation">Automatizar tareas</option>
-   <option value="website">Crear una página web</option>
-  </select>
+      <!-- Future Vertical 1 -->
+      <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 opacity-70">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-400 px-2.5 py-1 rounded">Phase 2</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-300 mb-2">Smart Travel & Flights</h2>
+        <p class="text-sm text-slate-500">True-cost flight and accommodation comparison factoring baggage, flexibility, and hidden fees.</p>
+      </div>
 
-  <label>¿Cuánto quieres gastar al mes?</label>
-  <select id="budget">
-   <option value="0">Gratis</option>
-   <option value="15">Hasta 15 €</option>
-   <option value="30">Hasta 30 €</option>
-   <option value="100">Más de 30 €</option>
-  </select>
+      <!-- Future Vertical 2 -->
+      <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 opacity-70">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-400 px-2.5 py-1 rounded">Phase 3</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-300 mb-2">Housing & Personal Finance</h2>
+        <p class="text-sm text-slate-500">Mortgages, rentals, and utility optimization tailored to your exact financial profile.</p>
+      </div>
+    </div>
+  </main>
 
-  <label>¿Qué es lo más importante?</label>
-  <select id="priority">
-   <option value="easy">Que sea fácil de utilizar</option>
-   <option value="power">Que tenga más funciones</option>
-   <option value="value">La mejor relación calidad-precio</option>
-  </select>
-
-  <button onclick="recommend()">ENCONTRAR MI MEJOR OPCIÓN</button>
-
-  <div class="result" id="result"></div>
- </div>
-
- <p class="small">
- INYADA · Compare with purpose. Choose with intelligence.
- </p>
-</main>
-
-<script>
-const tools = {
- writing:[
-  ["ChatGPT","Asistente para escribir, investigar y resolver tareas.","https://chatgpt.com"],
-  ["Claude","Asistente de IA para textos y análisis.","https://claude.ai"],
-  ["Gemini","Asistente de IA de Google.","https://gemini.google.com"]
- ],
- design:[
-  ["Canva","Diseño sencillo para imágenes y presentaciones.","https://www.canva.com"],
-  ["Adobe Express","Diseño y creación de contenido.","https://www.adobe.com/express/"],
-  ["Figma","Diseño de interfaces y proyectos visuales.","https://www.figma.com"]
- ],
- business:[
-  ["Notion","Organización de proyectos y trabajo.","https://www.notion.com"],
-  ["Trello","Gestión visual de tareas.","https://trello.com"],
-  ["ClickUp","Gestión de proyectos y equipos.","https://clickup.com"]
- ],
- automation:[
-  ["Make","Automatización de procesos.","https://www.make.com"],
-  ["Zapier","Conexión entre aplicaciones.","https://zapier.com"],
-  ["n8n","Automatización de flujos de trabajo.","https://n8n.io"]
- ],
- website:[
-  ["WordPress","Creación y gestión de páginas web.","https://wordpress.org"],
-  ["Wix","Creación de páginas web.","https://www.wix.com"],
-  ["Webflow","Diseño y desarrollo web visual.","https://webflow.com"]
- ]
-};
-
-function recommend(){
- const goal=document.getElementById("goal").value;
- const budget=document.getElementById("budget").value;
- const priority=document.getElementById("priority").value;
- const options=tools[goal];
- const result=document.getElementById("result");
-
- let reason={
-  easy:"Opciones conocidas y sencillas para empezar.",
-  power:"Alternativas que ofrecen distintas funciones.",
-  value:"Compara sus planes gratuitos y de pago antes de elegir."
- };
-
- result.innerHTML=
-  "<h3>Tus opciones recomendadas</h3>"+
-  options.map((item,i)=>
-   "<p><b>"+(i+1)+". "+item[0]+"</b><br>"+
-   item[1]+"<br><a style='color:#91a4ff' href='"+item[2]+"' target='_blank'>Visitar web oficial</a></p>"
-  ).join("")+
-  "<hr><p><b>Por qué aparecen:</b> "+reason[priority]+"</p>"+
-  "<p><b>Tu presupuesto:</b> "+(budget==="0"?"Gratis":"Hasta "+budget+" € al mes")+"</p>"+
-  "<p>Revisa los precios y condiciones actuales antes de contratar.</p>";
-
- result.style.display="block";
-}
-</script>
+  <!-- Methodology & Compliance Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-12 px-6 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <p class="font-bold text-slate-300 mb-1">OPTIMATCH GLOBAL</p>
+        <p class="max-w-md text-xs">
+          <strong>Affiliate Disclosure:</strong> OptiMatch is reader-supported. When you click on links to official providers on our platform and make a purchase, we may earn an affiliate commission at zero extra cost to you. Our scoring algorithm remains 100% independent.
+        </p>
+      </div>
+      <div class="text-xs md:text-right">
+        <p>© 2026 OptiMatch. All rights reserved.</p>
+        <p class="mt-1">Independent Algorithmic Comparison</p>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>

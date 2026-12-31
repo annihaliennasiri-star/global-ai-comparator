@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Software ROI Calculator — OptiMatch</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="../" class="text-xl font-extrabold tracking-tight text-white">
+        OPTI<span class="text-blue-500">MATCH</span> <span class="text-xs font-normal text-slate-400">/ AI & Software</span>
+      </a>
+      <a href="../" class="text-xs text-slate-400 hover:text-white">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-3">Calculate Your Optimal Software Match</h1>
+      <p class="text-slate-400">Tell us how you work. Our engine scores tools by skill friction, real usage cost, and hidden free-tier limits.</p>
+    </div>
+
+    <form id="match-form" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl mb-12">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">1. Primary Goal</label>
+          <select id="goal" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 focus:outline-none">
+            <option value="design">Visual Design, Branding & Social Media</option>
+            <option value="writing">Copywriting, Research & General AI</option>
+            <option value="productivity">Project Management & Docs</option>
+            <option value="image-gen">Pro AI Image Generation</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">2. Technical Experience Level</label>
+          <select id="skill" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 focus:outline-none">
+            <option value="1">Beginner (Want plug-and-play templates)</option>
+            <option value="2">Intermediate (Comfortable with prompts & settings)</option>
+            <option value="3">Advanced / Pro (Want full granular control)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">3. Real Usage Frequency</label>
+          <select id="usage" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 focus:outline-none">
+            <option value="sporadic">Sporadic (1–4 times a month)</option>
+            <option value="weekly">Regular (2–3 times a week)</option>
+            <option value="daily">Heavy / Daily (Commercial or full-time use)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-300 mb-2">4. Maximum Monthly Budget (USD)</label>
+          <select id="budget" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-blue-500 focus:outline-none">
+            <option value="0">$0 / month (Must have viable Free Tier)</option>
+            <option value="15">Up to $15 / month</option>
+            <option value="30">Up to $30 / month</option>
+            <option value="100">$30+ / month (Best ROI regardless of price)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="mt-8 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-blue-600/20 text-base">
+        CALCULATE MY OPTIMAL MATCH
+      </button>
+    </form>
+
+    <div id="results-container" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4">
+        <h2 class="text-2xl font-bold text-white">Your Algorithmic Recommendations</h2>
+        <span id="summary-badge" class="text-xs text-blue-400 font-medium mt-1 md:mt-0"></span>
+      </div>
+      <div id="results-list" class="space-y-6"></div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500">
+    <p>Affiliate Disclosure: OptiMatch may earn a commission when you sign up through our official links, at zero cost to you.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

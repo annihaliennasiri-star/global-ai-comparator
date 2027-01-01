@@ -3,80 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OptiMatch — AI & Software Calculator</title>
+  <title>OptiMatch — Smart Software, Travel & Insurance Comparator</title>
   <style>
-    :root { --bg: #0b0f19; --card: #131a2a; --border: #1f293d; --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; --green: #10b981; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 0 16px; }
-    header { max-width: 1020px; margin: 0 auto; padding: 18px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-    .nav-left { display: flex; align-items: center; gap: 16px; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-    .lang-switcher { display: flex; gap: 6px; background: var(--card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
-    .lang-btn { background: transparent; border: none; color: var(--muted); font-weight: 600; font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
-    .lang-btn.active { background: var(--accent); color: #fff; }
-    main { max-width: 1020px; margin: 0 auto; padding: 32px 0 56px; }
-    h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 8px; }
-    .subtitle { color: var(--muted); margin-bottom: 24px; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 24px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    select, input[type="range"] { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .top-row { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-    .price { font-weight: 700; color: var(--green); white-space: nowrap; }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-    .btn { display: inline-block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 14px; border-radius: 8px; }
-    footer { max-width: 1020px; margin: 0 auto; padding: 20px 0 36px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+    :root { --bg:#070b14; --panel:#0f1626; --panel2:#151f36; --border:#233152; --text:#f8fafc; --muted:#94a3b8; --blue:#3b82f6; --purple:#7c3aed; --green:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 80% 10%, rgba(124,58,237,0.18), transparent 45%), radial-gradient(circle at 15% 20%, rgba(59,130,246,0.18), transparent 45%), var(--bg); color:var(--text); line-height:1.5; }
+    header { max-width:1180px; margin:0 auto; padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; border-bottom:1px solid rgba(255,255,255,0.07); }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; font-size:1.25rem; }
+    .brand-icon { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--blue),var(--purple)); display:grid; place-items:center; font-weight:900; }
+    nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+    nav a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; }
+    nav a:hover { color:#fff; }
+    .lang-box { display:flex; gap:4px; background:var(--panel); padding:4px; border-radius:8px; border:1px solid var(--border); }
+    .lang-btn { background:transparent; border:none; color:var(--muted); font-size:0.8rem; font-weight:700; padding:5px 9px; border-radius:6px; cursor:pointer; }
+    .lang-btn.active { background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; }
+    .container { max-width:1180px; margin:0 auto; padding:36px 20px 64px; }
+    .hero { display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:center; background:linear-gradient(135deg, rgba(15,22,38,0.9), rgba(21,31,54,0.8)); border:1px solid var(--border); border-radius:20px; padding:36px; margin-bottom:28px; }
+    @media(max-width:820px){ .hero { grid-template-columns:1fr; padding:24px; } }
+    h1 { font-size:clamp(1.8rem,3.6vw,2.75rem); font-weight:800; line-height:1.15; margin-bottom:14px; }
+    .hero p { color:var(--muted); font-size:1.05rem; margin-bottom:22px; }
+    .trust-row { display:flex; flex-wrap:wrap; gap:14px; font-size:0.82rem; color:#cbd5e1; margin-bottom:22px; }
+    .trust-pill { background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); padding:5px 11px; border-radius:999px; }
+    .search-bar { display:flex; gap:8px; background:var(--bg); border:1px solid var(--border); padding:6px; border-radius:12px; }
+    .search-bar input { flex:1; background:transparent; border:none; color:#fff; padding:10px 12px; font-size:0.95rem; outline:none; }
+    .search-bar button { background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; border:none; padding:10px 18px; border-radius:9px; font-weight:700; cursor:pointer; }
+    .hero-visual { background:radial-gradient(circle at center, rgba(59,130,246,0.28), transparent 70%); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; text-align:center; }
+    .orb { width:84px; height:84px; margin:0 auto 14px; border-radius:22px; background:linear-gradient(135deg,var(--blue),var(--purple)); display:grid; place-items:center; font-size:2rem; font-weight:900; box-shadow:0 0 40px rgba(124,58,237,0.45); }
+    .mini-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; }
+    .stat-box { background:rgba(7,11,20,0.7); border:1px solid var(--border); border-radius:10px; padding:10px 6px; }
+    .stat-box strong { display:block; color:var(--green); font-size:1.05rem; }
+    .stat-box span { font-size:0.75rem; color:var(--muted); }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:24px; }
+    .module-card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; text-decoration:none; color:inherit; transition:transform 0.15s, border-color 0.15s; }
+    .module-card:hover { transform:translateY(-2px); border-color:var(--blue); }
+    .tag { font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--green); }
+    .tag.soon { color:#f59e0b; }
+    .module-card h2 { font-size:1.1rem; margin:4px 0; }
+    .module-card p { font-size:0.86rem; color:var(--muted); }
+    .cta-text { font-size:0.85rem; font-weight:700; color:#60a5fa; }
+    footer { max-width:1180px; margin:0 auto; padding:24px 20px 44px; border-top:1px solid rgba(255,255,255,0.07); color:var(--muted); font-size:0.82rem; }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav-left">
-      <a href="/" class="logo">Opti<span>Match</span></a>
-      <a href="/" class="back-link" id="t-back">← Home</a>
-    </div>
-    <div class="lang-switcher">
+    <a href="/" class="brand"><div class="brand-icon">O</div><span>OptiMatch</span></a>
+    <nav>
+      <a href="/software-ai/" id="n-soft">Software & AI</a>
+      <a href="#verticals" id="n-trav">Travel</a>
+      <a href="#verticals" id="n-ins">Insurance</a>
+    </nav>
+    <div class="lang-box">
       <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
       <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
       <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
     </div>
   </header>
-  <main>
-    <h1 id="t-title">AI & Software Calculator</h1>
-    <p class="subtitle" id="t-sub">Filter by budget, category, and usage frequency to rank the best-value tools.</p>
-    <section class="controls">
+
+  <main class="container">
+    <section class="hero">
       <div>
-        <label for="categoryFilter" id="t-cat-label">Category</label>
-        <select id="categoryFilter" onchange="renderTools()">
-          <option value="all" id="opt-all">All</option>
-          <option value="writing" id="opt-writing">Writing</option>
-          <option value="design" id="opt-design">Design</option>
-          <option value="image" id="opt-image">Image</option>
-          <option value="video" id="opt-video">Video</option>
-          <option value="productivity" id="opt-productivity">Productivity</option>
-        </select>
+        <h1 id="t-h1">The smartest software, travel & insurance comparator</h1>
+        <p id="t-sub">Find, compare, and choose the highest-ROI option based on your real budget and usage — powered by objective algorithmic scoring.</p>
+        <div class="trust-row">
+          <span class="trust-pill" id="t-p1">⚡ Instant Comparison</span>
+          <span class="trust-pill" id="t-p2">🎯 100% Objective Score</span>
+          <span class="trust-pill" id="t-p3">🌍 EN / ES / AR</span>
+        </div>
+        <form class="search-bar" onsubmit="goSearch(event)">
+          <input type="text" id="heroSearch" placeholder="Search Canva, ChatGPT, ElevenLabs, Video..." />
+          <button type="submit" id="t-sbtn">Search</button>
+        </form>
       </div>
-      <div>
-        <label for="budgetFilter"><span id="t-budget-label">Max monthly price</span>: <strong id="budgetValue">$50</strong></label>
-        <input type="range" id="budgetFilter" min="5" max="60" step="1" value="50" oninput="renderTools()" />
-      </div>
-      <div>
-        <label for="usageFilter" id="t-usage-label">Usage frequency</label>
-        <select id="usageFilter" onchange="renderTools()">
-          <option value="all" id="opt-usage-all">Any</option>
-          <option value="sporadic" id="opt-sporadic">Sporadic</option>
-          <option value="weekly" id="opt-weekly">Weekly</option>
-          <option value="daily" id="opt-daily">Daily</option>
-        </select>
+      <div class="hero-visual">
+        <div class="orb">O</div>
+        <strong id="t-engine">OptiMatch Decision Engine</strong>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;" id="t-edesc">Real-time free-tier & ROI auditing</p>
+        <div class="mini-stats">
+          <div class="stat-box"><strong>12</strong><span id="t-st1">Audited Tools</span></div>
+          <div class="stat-box"><strong>3</strong><span id="t-st2">Languages</span></div>
+          <div class="stat-box"><strong>&lt;0.1s</strong><span id="t-st3">Match Speed</span></div>
+        </div>
       </div>
     </section>
-    <section class="grid" id="toolsGrid"></section>
+
+    <section class="cards-grid" id="verticals">
+      <a href="/software-ai/" class="module-card">
+        <div>
+          <span class="tag" id="c1-tag">Live Now • 12 Tools</span>
+          <h2 id="c1-t">AI & Software Calculator</h2>
+          <p id="c1-d">Filter by monthly budget, skill level, and free-tier limits with side-by-side comparison.</p>
+        </div>
+        <span class="cta-text" id="c1-b">Open Comparator →</span>
+      </a>
+      <div class="module-card">
+        <div>
+          <span class="tag soon" id="c2-tag">Next Module • Morocco & Global</span>
+          <h2 id="c2-t">Smart Travel Comparator</h2>
+          <p id="c2-d">Compare flights, hotels, and car rentals with transparent total pricing and zero hidden fees.</p>
+        </div>
+        <span class="cta-text" style="color:var(--muted);" id="c2-b">Coming Soon</span>
+      </div>
+      <div class="module-card">
+        <div>
+          <span class="tag soon" id="c3-tag">Next Module • Morocco & Global</span>
+          <h2 id="c3-t">Insurance Value Matcher</h2>
+          <p id="c3-d">Compare travel, auto, and health policies transparently by real deductibles and coverage.</p>
+        </div>
+        <span class="cta-text" style="color:var(--muted);" id="c3-b">Coming Soon</span>
+      </div>
+      <a href="/software-ai/" class="module-card">
+        <div>
+          <span class="tag" id="c4-tag">Free ROI Tool</span>
+          <h2 id="c4-t">Free-Tier & Savings Finder</h2>
+          <p id="c4-d">Discover which AI tools let you work for $0/month before paying for a subscription.</p>
+        </div>
+        <span class="cta-text" id="c4-b">Check Free Plans →</span>
+      </a>
+    </section>
   </main>
+
   <footer>
-    <p id="t-footer"><strong>Affiliate Disclosure:</strong> Outbound links may generate commissions at no extra cost to you.</p>
+    <p id="t-foot"><strong>Affiliate & Transparency Disclosure:</strong> OptiMatch is an independent comparison engine. Some outbound links may generate an affiliate commission at zero extra cost to you.</p>
   </footer>
-  <script src="./app.js"></script>
+  <script src="./home.js"></script>
 </body>
 </html>

@@ -1,162 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OptiMatch — Independent Decision Engine for Software, Travel & Finance</title>
-  <meta name="description" content="Stop overpaying for subscriptions you barely use. OptiMatch calculates the exact software, travel, and financial tools tailored to your real usage, skill level, and budget." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>OptiMatch — Smart Software, Travel & Insurance Decision Engine</title>
+  <meta name="description" content="Compare AI software, travel deals, and insurance plans with algorithmic precision. Zero fluff, transparent pricing, real ROI." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f293d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 16px;
+    }
+    header {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .card-tag.soon { color: #f59e0b; }
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn.disabled {
+      background: #1f293d;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    footer {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
-
-  <!-- Navbar -->
-  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="./" class="text-2xl font-extrabold tracking-tight text-white">
-        OPTI<span class="text-blue-500">MATCH</span>.
-      </a>
-      <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
-        <a href="software-ai/" class="text-white hover:text-blue-400 transition">AI & Software</a>
-        <a href="#how-it-works" class="hover:text-white transition">Methodology</a>
-        <a href="#quick-compare" class="hover:text-white transition">Top Audited Tools</a>
-      </nav>
-      <a href="software-ai/" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-md shadow-blue-600/20">
-        Launch Calculator
-      </a>
+<body>
+  <header>
+    <a href="/" class="logo">Opti<span>Match</span></a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+      <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main class="max-w-6xl mx-auto px-6 pt-16 pb-20">
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-6">
-        Algorithmic Decision Intelligence
-      </span>
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-        Stop overpaying for tools <br class="hidden md:block" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">you barely use.</span>
-      </h1>
-      <p class="text-lg text-slate-400 mb-8">
-        Traditional comparison sites rank whoever pays the highest ad fee. OptiMatch audits your technical skill, real usage frequency, and budget to calculate your highest-ROI match.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="software-ai/" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl transition shadow-lg shadow-blue-600/25 text-base">
-          Calculate My Software Match →
-        </a>
-        <a href="#quick-compare" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-8 py-4 rounded-xl transition text-base">
-          View Audited Prices
-        </a>
-      </div>
-    </div>
+  <main>
+    <div class="badge" id="t-badge">Algorithmic Decision Engine</div>
+    <h1 id="t-title">Stop overpaying for tools, travel, and insurance.</h1>
+    <p class="subtitle" id="t-sub">Answer 4 quick questions about your budget and real usage. Our transparent scoring engine matches you with the highest-ROI option in seconds.</p>
 
-    <!-- Trust & Metrics Bar -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 p-6 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
-      <div>
-        <div class="text-2xl font-extrabold text-white">100% Independent</div>
-        <div class="text-xs text-slate-400 mt-1">Rankings driven by math, never paid placements</div>
-      </div>
-      <div class="md:border-x md:border-slate-800">
-        <div class="text-2xl font-extrabold text-emerald-400">Up to $360/yr Saved</div>
-        <div class="text-xs text-slate-400 mt-1">By matching sporadic users to viable free tiers</div>
-      </div>
-      <div>
-        <div class="text-2xl font-extrabold text-blue-400">Hidden Limits Exposed</div>
-        <div class="text-xs text-slate-400 mt-1">We audit real daily caps, commercial rights & privacy</div>
-      </div>
-    </div>
-
-    <!-- Active & Upcoming Verticals -->
-    <section class="mt-20">
-      <h2 class="text-2xl font-bold text-white mb-6">Decision Engines</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <a href="software-ai/" class="group block p-6 rounded-2xl bg-slate-900 border border-blue-500/50 hover:border-blue-400 transition shadow-lg shadow-blue-950/20">
-          <div class="flex justify-between items-center mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded">Live Engine</span>
-            <span class="text-blue-400 group-hover:translate-x-1 transition font-bold">Open →</span>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-2">AI & SaaS Stack Builder</h3>
-          <p class="text-sm text-slate-400">Score design, writing, productivity, and AI image tools by real usage cost and learning curve.</p>
-        </a>
-
-        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 opacity-75">
-          <div class="flex justify-between items-center mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-400 px-2.5 py-1 rounded">Phase 2 • Roadmap</span>
-          </div>
-          <h3 class="text-xl font-bold text-slate-300 mb-2">Smart Travel & Flights</h3>
-          <p class="text-sm text-slate-500">True-cost flight and accommodation calculator factoring baggage, flexibility, and hidden fees.</p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 opacity-75">
-          <div class="flex justify-between items-center mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-400 px-2.5 py-1 rounded">Phase 3 • Roadmap</span>
-          </div>
-          <h3 class="text-xl font-bold text-slate-300 mb-2">Housing & Personal Finance</h3>
-          <p class="text-sm text-slate-500">Mortgages, rentals, and utility optimization tailored to your exact financial profile.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Comparison Table -->
-    <section id="quick-compare" class="mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
+    <div class="grid">
+      <div class="card">
         <div>
-          <h2 class="text-2xl font-bold text-white">2026 Audited Software Snapshot</h2>
-          <p class="text-sm text-slate-400 mt-1">Real entry pricing and free-tier restrictions verified by our engineering team.</p>
+          <div class="card-tag" id="t-c1-tag">Live Now • 12 Audited Tools</div>
+          <h2 id="t-c1-title">AI & Software Calculator</h2>
+          <p id="t-c1-desc">Compare real free-tier limits, monthly costs, and commercial rights across top AI writing, design, video, and productivity tools.</p>
         </div>
-        <a href="software-ai/" class="text-sm text-blue-400 hover:text-blue-300 font-semibold mt-2 md:mt-0">Run personalized match →</a>
+        <a href="/software-ai/" class="btn" id="t-c1-btn">Launch AI Calculator →</a>
       </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-950 text-slate-400 text-xs uppercase border-b border-slate-800">
-            <tr>
-              <th class="px-6 py-4">Software</th>
-              <th class="px-6 py-4">Category</th>
-              <th class="px-6 py-4">Paid Plan</th>
-              <th class="px-6 py-4">Real Free-Tier Audit</th>
-              <th class="px-6 py-4 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/80">
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 font-bold text-white">Canva</td>
-              <td class="px-6 py-4 text-slate-400">Visual Design</td>
-              <td class="px-6 py-4 text-white font-semibold">$15/mo</td>
-              <td class="px-6 py-4 text-slate-300 text-xs">Generous free templates; AI tools capped at 50 lifetime uses.</td>
-              <td class="px-6 py-4 text-right"><a href="software-ai/" class="text-blue-400 hover:underline font-semibold">Test Fit →</a></td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 font-bold text-white">ChatGPT (OpenAI)</td>
-              <td class="px-6 py-4 text-slate-400">AI Writing & Research</td>
-              <td class="px-6 py-4 text-white font-semibold">$20/mo</td>
-              <td class="px-6 py-4 text-slate-300 text-xs">Free access with rolling message caps every few hours.</td>
-              <td class="px-6 py-4 text-right"><a href="software-ai/" class="text-blue-400 hover:underline font-semibold">Test Fit →</a></td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 font-bold text-white">Claude (Anthropic)</td>
-              <td class="px-6 py-4 text-slate-400">AI Writing & Docs</td>
-              <td class="px-6 py-4 text-white font-semibold">$20/mo</td>
-              <td class="px-6 py-4 text-slate-300 text-xs">Strict daily limit on free tier; resets every 5 hours.</td>
-              <td class="px-6 py-4 text-right"><a href="software-ai/" class="text-blue-400 hover:underline font-semibold">Test Fit →</a></td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="px-6 py-4 font-bold text-white">Leonardo.ai</td>
-              <td class="px-6 py-4 text-slate-400">AI Image Gen</td>
-              <td class="px-6 py-4 text-white font-semibold">$12/mo</td>
-              <td class="px-6 py-4 text-slate-300 text-xs">150 free tokens renewed daily (~15–20 images/day).</td>
-              <td class="px-6 py-4 text-right"><a href="software-ai/" class="text-blue-400 hover:underline font-semibold">Test Fit →</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section id="how-it-works" class="mt-20">
-      <h2 class="text-2xl font-bold text-white mb-8">How Our Scoring Engine Works</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-          <div class="text-blue-500 font-extrabold text-lg mb-2">01. Usage & Friction Input</div>
-          <p class="text-sm text-slate-400">You select your technical comfort level, realistic monthly usage, and hard budget ceiling.</p>
+      <div class="card">
+        <div>
+          <div class="card-tag soon" id="t-c2-tag">Launching Next • Morocco & Global</div>
+          <h2 id="t-c2-title">Smart Travel Comparator</h2>
+          <p id="t-c2-desc">Find the best-value flights, hotels, and car rentals with hidden-fee alerts for local and international trips.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+        <span class="btn disabled" id="t-c2-btn">In Development</span>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag soon" id="t-c3-tag">Launching Next • Morocco & Global</div>
+          <h2 id="t-c3-title">Insurance Value Matcher</h2>
+          <p id="t-c3-desc">Compare travel, auto, and health coverage transparently based on real deductible limits and claim speed.</p>
+        </div>
+        <span class="btn disabled" id="t-c3-btn">In Development</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p id="t-footer"><strong>Transparency & Affiliate Disclosure:</strong> OptiMatch is an independent comparison platform. Some outbound links may generate an affiliate commission at zero extra cost to you. Rankings are calculated strictly by objective user parameters.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        dir: "ltr",
+        badge: "Algorithmic Decision Engine",
+        title: "Stop overpaying for tools, travel, and insurance.",
+        sub: "Answer 4 quick questions about your budget and real usage. Our transparent scoring engine matches you with the highest-ROI option in seconds.",
+        c1Tag: "Live Now • 12 Audited Tools",
+        c1Title: "AI & Software Calculator",
+        c1Desc: "Compare real free-tier limits, monthly costs, and commercial rights across top AI writing, design, video, and productivity tools.",
+        c1Btn: "Launch AI Calculator →",
+        c2Tag: "Launching Next • Morocco & Global",
+        c2Title: "Smart Travel Comparator",
+        c2Desc: "Find the best-value flights, hotels, and car rentals with hidden-fee alerts for local and international trips.",
+        c2Btn: "In Development",
+        c3Tag: "Launching Next • Morocco & Global",
+        c3Title: "Insurance Value Matcher",
+        c3Desc: "Compare travel, auto, and health coverage transparently based on real deductible limits and claim speed.",
+        c3Btn: "In Development",
+        footer: "<strong>Transparency & Affiliate Disclosure:</strong> OptiMatch is an independent comparison platform. Some outbound links may generate an affiliate commission at zero extra cost to you. Rankings are calculated strictly by objective user parameters."
+      },
+      es: {
+        dir: "ltr",
+        badge: "Motor Algorítmico de Decisión",
+        title: "Deja de pagar de más por herramientas, viajes y seguros.",
+        sub: "Responde 4 preguntas rápidas sobre tu presupuesto y uso real. Nuestro motor transparente encuentra la opción más rentable en segundos.",
+        c1Tag: "Activo • 12 Herramientas Auditadas",
+        c1Title: "Calculadora de IA y Software",
+        c1Desc: "Compara límites gratuitos reales, precios mensuales y derechos comerciales entre las mejores herramientas de IA, diseño y productividad.",
+        c1Btn: "Abrir Calculadora de IA →",
+        c2Tag: "Próximamente • Marruecos e Internacional",
+        c2Title: "Comparador Inteligente de Viajes",
+        c2Desc: "Encuentra vuelos, hoteles y alquiler de coches al mejor precio real con alertas de comisiones ocultas.",
+        c2Btn: "En Desarrollo",
+        c3Tag: "Próximamente • Marruecos e Internacional",
+        c3Title: "Comparador de Seguros",
+        c3Desc: "Compara coberturas de viaje, coche y salud con total transparencia según franquicias reales y rapidez de respuesta.",
+        c3Btn: "En Desarrollo",
+        footer: "<strong>Aviso de Transparencia y Afiliación:</strong> OptiMatch es una plataforma independiente de comparación. Algunos enlaces externos pueden generar una comisión de afiliado sin coste adicional para ti. Las recomendaciones se calculan objetivamente según tus parámetros."
+      },
+      ar: {
+        dir: "rtl",
+        badge: "محرك القرار الذكي",
+        title: "توقف عن دفع مبالغ زائدة مقابل الأدوات والسفر والتأمين.",
+        sub: "أجب عن 4 أسئلة سريعة حول ميزانيتك واستخدامك الفعلي، وسيحدد محركنا الخوارزمي الخيار الأعلى قيمة لك في ثوانٍ.",
+        c1Tag: "متاح الآن • 12 أداة مُدققة",
+        c1Title: "حاسبة الذكاء الاصطناعي والبرمجيات",
+        c1Desc: "قارن بين حدود الخطط المجانية الفعلية والتكاليف الشهرية والحقوق التجارية لأفضل أدوات الكتابة والتصميم والفيديو والإنتاجية.",
+        c1Btn: "افتح حاسبة الذكاء الاصطناعي ←",
+        c2Tag: "قريباً • المغرب والعالم",
+        c2Title: "مقارن السفر الذكي",
+        c2Desc: "اكتشف أفضل عروض الرحلات الجوية والفنادق وتأجير السيارات مع تنبيهات الرسوم المخفية للرحلات المحلية والدولية.",
+        c2Btn: "قيد التطوير",
+        c3Tag: "قريباً • المغرب والعالم",
+        c3Title: "مقارن التأمين الشامل",
+        c3Desc: "قارن بين تأمين السفر والسيارات والصحة بشفافية تامة بناءً على حدود التحمل وسرعة التعويض.",
+        c3Btn: "قيد التطوير",

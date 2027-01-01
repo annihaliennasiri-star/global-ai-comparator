@@ -1,136 +1,97 @@
-let toolsDatabase = [];
+const UI = {
+  en: { dir: "ltr", back: "← Home", title: "AI & Software Calculator", sub: "Filter by budget, category, and usage frequency to rank the best-value tools.", cat: "Category", budget: "Max monthly price", usage: "Usage frequency", all: "All", writing: "Writing", design: "Design", image: "Image", video: "Video", productivity: "Productivity", usageAll: "Any", sporadic: "Sporadic", weekly: "Weekly", daily: "Daily", free: "Free tier", perMo: "/mo", visit: "Visit official site →", footer: "<strong>Affiliate Disclosure:</strong> Outbound links may generate commissions at no extra cost to you." },
+  es: { dir: "ltr", back: "← Inicio", title: "Calculadora de IA y Software", sub: "Filtra por presupuesto, categoría y frecuencia de uso para ordenar las herramientas más rentables.", cat: "Categoría", budget: "Precio mensual máximo", usage: "Frecuencia de uso", all: "Todas", writing: "Escritura", design: "Diseño", image: "Imagen", video: "Vídeo", productivity: "Productividad", usageAll: "Cualquiera", sporadic: "Esporádico", weekly: "Semanal", daily: "Diario", free: "Plan gratuito", perMo: "/mes", visit: "Ir al sitio oficial →", footer: "<strong>Aviso de afiliación:</strong> Algunos enlaces externos pueden generar comisión sin coste adicional para ti." },
+  ar: { dir: "rtl", back: "الرئيسية →", title: "حاسبة الذكاء الاصطناعي والبرمجيات", sub: "صفِّ حسب الميزانية والفئة ومعدل الاستخدام لترتيب الأدوات الأعلى قيمة.", cat: "الفئة", budget: "الحد الأقصى الشهري", usage: "معدل الاستخدام", all: "الكل", writing: "الكتابة", design: "التصميم", image: "الصور", video: "الفيديو", productivity: "الإنتاجية", usageAll: "أي معدل", sporadic: "متقطع", weekly: "أسبوعي", daily: "يومي", free: "خطة مجانية", perMo: "/شهر", visit: "← زيارة الموقع الرسمي", footer: "<strong>إفصاح العمولة:</strong> قد تحقق بعض الروابط الخارجية عمولة دون أي تكلفة إضافية عليك." }
+};
 
-async function init() {
-  try {
-    const response = await fetch('tools.json');
-    toolsDatabase = await response.json();
-  } catch (error) {
-    console.error('Error loading tools.json:', error);
-  }
+let currentLang = localStorage.getItem("optimatch_lang") || "en";
+let toolsData = [];
+
+function setLang(lang) {
+  currentLang = UI[lang] ? lang : "en";
+  const t = UI[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = t.dir;
+  localStorage.setItem("optimatch_lang", currentLang);
+
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("btn-" + currentLang).classList.add("active");
+
+  document.getElementById("t-back").textContent = t.back;
+  document.getElementById("t-title").textContent = t.title;
+  document.getElementById("t-sub").textContent = t.sub;
+  document.getElementById("t-cat-label").textContent = t.cat;
+  document.getElementById("t-budget-label").textContent = t.budget;
+  document.getElementById("t-usage-label").textContent = t.usage;
+  document.getElementById("opt-all").textContent = t.all;
+  document.getElementById("opt-writing").textContent = t.writing;
+  document.getElementById("opt-design").textContent = t.design;
+  document.getElementById("opt-image").textContent = t.image;
+  document.getElementById("opt-video").textContent = t.video;
+  document.getElementById("opt-productivity").textContent = t.productivity;
+  document.getElementById("opt-usage-all").textContent = t.usageAll;
+  document.getElementById("opt-sporadic").textContent = t.sporadic;
+  document.getElementById("opt-weekly").textContent = t.weekly;
+  document.getElementById("opt-daily").textContent = t.daily;
+  document.getElementById("t-footer").innerHTML = t.footer;
+
+  renderTools();
 }
 
-init();
+function renderTools() {
+  const t = UI[currentLang];
+  const cat = document.getElementById("categoryFilter").value;
+  const maxPrice = Number(document.getElementById("budgetFilter").value);
+  const usage = document.getElementById("usageFilter").value;
+  document.getElementById("budgetValue").textContent = "$" + maxPrice;
 
-document.getElementById('match-form').addEventListener('submit', function (e) {
-  e.preventDefault();
+  const filtered = toolsData
+    .filter(item => cat === "all" || item.category === cat)
+    .filter(item => !(Number(item.monthly_price) > maxPrice))
+    .filter(item => usage === "all" || !Array.isArray(item.ideal_usage) || item.ideal_usage.includes(usage))
+    .sort((a, b) => Number(a.monthly_price) - Number(b.monthly_price));
 
-  const goal = document.getElementById('goal').value;
-  const skill = parseInt(document.getElementById('skill').value, 10);
-  const usage = document.getElementById('usage').value;
-  const budget = parseInt(document.getElementById('budget').value, 10);
+  const grid = document.getElementById("toolsGrid");
+  grid.innerHTML = "";
 
-  const categoryTools = toolsDatabase.filter(tool => tool.category === goal);
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const topWrap = document.createElement("div");
+    const topRow = document.createElement("div");
+    topRow.className = "top-row";
+    const title = document.createElement("h2");
+    title.textContent = item.name;
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = "$" + item.monthly_price + t.perMo;
+    topRow.appendChild(title);
+    topRow.appendChild(price);
 
-  const scoredTools = categoryTools.map(tool => {
-    let score = 50;
-    let verdictNotes = [];
-    let estimatedMonthlyCost = tool.monthly_price;
+    const desc = document.createElement("p");
+    desc.textContent = item.tagline || "";
+    const meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = item.free_tier_reality || (item.has_free_tier ? t.free : "");
 
-    if (budget === 0) {
-      if (tool.has_free_tier) {
-        score += 30;
-        estimatedMonthlyCost = 0;
-        verdictNotes.push("Fits your $0 budget with a functional free tier.");
-      } else {
-        score -= 45;
-        verdictNotes.push("Warning: No free tier available.");
-      }
-    } else if (usage === 'sporadic' && tool.has_free_tier) {
-      score += 28;
-      estimatedMonthlyCost = 0;
-      verdictNotes.push("Smart Save: Your sporadic usage fits inside the free tier—no need to pay monthly.");
-    } else if (tool.monthly_price <= budget) {
-      score += 25;
-      verdictNotes.push(`Fits comfortably within your $${budget}/mo budget.`);
-    } else {
-      score -= 25;
-      verdictNotes.push(`Exceeds your $${budget}/mo target ($${tool.monthly_price}/mo).`);
-    }
+    topWrap.appendChild(topRow);
+    topWrap.appendChild(desc);
+    topWrap.appendChild(meta);
 
-    if (skill >= tool.min_skill && skill <= tool.max_skill) {
-      score += 20;
-      if (skill === 1) verdictNotes.push("Zero learning curve for beginners.");
-    } else if (skill < tool.min_skill) {
-      score -= 20;
-      verdictNotes.push("Steeper learning curve for beginners.");
-    } else {
-      score += 5;
-    }
+    const link = document.createElement("a");
+    link.className = "btn";
+    link.href = item.affiliate_url || "#";
+    link.target = "_blank";
+    link.rel = "noopener sponsored";
+    link.textContent = t.visit;
 
-    if (tool.ideal_usage.includes(usage)) {
-      score += 10;
-    }
-
-    const finalScore = Math.max(45, Math.min(99, score));
-    const annualSavings = Math.max(0, (tool.competitor_benchmark_price - estimatedMonthlyCost) * 12);
-
-    return {
-      ...tool,
-      finalScore,
-      estimatedMonthlyCost,
-      annualSavings,
-      verdict: verdictNotes[0] || "Solid all-around performer for your profile."
-    };
+    card.appendChild(topWrap);
+    card.appendChild(link);
+    grid.appendChild(card);
   });
-
-  scoredTools.sort((a, b) => b.finalScore - a.finalScore);
-  renderResults(scoredTools, budget, usage);
-});
-
-function renderResults(tools, budget, usage) {
-  const container = document.getElementById('results-container');
-  const list = document.getElementById('results-list');
-  const summaryBadge = document.getElementById('summary-badge');
-
-  container.classList.remove('hidden');
-  summaryBadge.textContent = `Filtered for ${usage.toUpperCase()} usage • Max budget $${budget}/mo`;
-  list.innerHTML = '';
-
-  tools.forEach((tool, index) => {
-    const isTopPick = index === 0;
-    const badgeColor = tool.finalScore >= 85 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-blue-500/10 text-blue-400 border-blue-500/30';
-
-    const card = document.createElement('div');
-    card.className = `p-6 rounded-2xl bg-slate-900 border ${isTopPick ? 'border-blue-500 shadow-lg shadow-blue-950/30' : 'border-slate-800'} transition`;
-
-    card.innerHTML = `
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-        <div>
-          <div class="flex items-center gap-3">
-            ${isTopPick ? '<span class="bg-blue-600 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded">Best ROI Match</span>' : ''}
-            <h3 class="text-2xl font-bold text-white">${tool.name}</h3>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${badgeColor}">${tool.finalScore}% Match</span>
-          </div>
-          <p class="text-slate-400 text-sm mt-1">${tool.tagline}</p>
-        </div>
-
-        <div class="md:text-right shrink-0">
-          <div class="text-2xl font-extrabold text-white">
-            ${tool.estimatedMonthlyCost === 0 ? '$0 <span class="text-xs font-normal text-emerald-400">/mo (Free Tier)</span>' : `$${tool.estimatedMonthlyCost} <span class="text-xs font-normal text-slate-400">/mo</span>`}
-          </div>
-          ${tool.annualSavings > 0 ? `<div class="text-xs font-semibold text-emerald-400">Est. Annual Savings: $${tool.annualSavings}/yr</div>` : ''}
-        </div>
-      </div>
-
-      <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 mb-5 space-y-2 text-xs">
-        <p class="text-blue-300 font-semibold">⚡ Engineer's Verdict: <span class="text-slate-300 font-normal">${tool.verdict}</span></p>
-        <p class="text-slate-400"><strong class="text-slate-300">Real Free-Tier Limit:</strong> ${tool.free_tier_reality}</p>
-        <div class="flex flex-wrap gap-4 pt-1 text-slate-400">
-          <span>Commercial Use (Free): <strong class="${tool.commercial_rights_free ? 'text-emerald-400' : 'text-amber-400'}">${tool.commercial_rights_free ? 'Yes' : 'Paid Only'}</strong></span>
-          <span>Trains AI on your data: <strong class="${!tool.trains_on_data ? 'text-emerald-400' : 'text-amber-400'}">${tool.trains_on_data ? 'Yes (Opt-out needed)' : 'No (Private)'}</strong></span>
-        </div>
-      </div>
-
-      <div class="flex justify-end">
-        <a href="${tool.affiliate_url}" target="_blank" rel="noopener noreferrer sponsored"
-           class="w-full md:w-auto text-center bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl transition text-sm">
-          Visit Official Website →
-        </a>
-      </div>
-    `;
-
-    list.appendChild(card);
-  });
-
-  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+fetch("./tools.json")
+  .then(r => r.json())
+  .then(data => { toolsData = Array.isArray(data) ? data : []; setLang(currentLang); })
+  .catch(() => setLang(currentLang));

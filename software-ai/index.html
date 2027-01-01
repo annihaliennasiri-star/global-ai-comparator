@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OptiMatch — AI & Software Comparator</title>
   <style>
-    :root { --bg:#070b14; --panel:#0f1626; --panel2:#151f36; --border:#233152; --text:#f8fafc; --muted:#94a3b8; --blue:#3b82f6; --purple:#7c3aed; --green:#10b981; }
+    :root { --bg:#070b14; --panel:#0f1626; --border:#233152; --text:#f8fafc; --muted:#94a3b8; --blue:#3b82f6; --purple:#7c3aed; --green:#10b981; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 80% 5%, rgba(124,58,237,0.15), transparent 45%), var(--bg); color:var(--text); line-height:1.5; }
     header { max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); }
@@ -25,50 +25,39 @@
     select, input[type="range"] { width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff; }
     .check-row { display:flex; align-items:center; gap:8px; font-size:0.84rem; color:#cbd5e1; cursor:pointer; }
     .results-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
-    .tool-row { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; display:grid; grid-template-columns:46px 1.4fr 1fr auto; gap:14px; align-items:center; transition:border-color .15s; }
-    .tool-row:hover { border-color:var(--blue); }
+    .tool-row { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; display:grid; grid-template-columns:46px 1.4fr 1fr auto; gap:14px; align-items:center; }
     @media(max-width:680px){ .tool-row { grid-template-columns:1fr; } }
-    .tool-badge { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#1e3a8a,#4c1d95); display:grid; place-items:center; font-weight:800; font-size:1.1rem; color:#93c5fd; }
-    .tool-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .pill-free { font-size:0.7rem; background:rgba(16,185,129,0.15); color:var(--green); padding:2px 8px; border-radius:999px; font-weight:700; }
+    .tool-badge { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#1e3a8a,#4c1d95); display:grid; place-items:center; font-weight:800; color:#93c5fd; }
+    .pill-free { font-size:0.7rem; background:rgba(16,185,129,0.15); color:var(--green); padding:2px 8px; border-radius:999px; font-weight:700; margin-left:6px; }
     .desc { font-size:0.84rem; color:var(--muted); margin:4px 0; }
     .free-note { font-size:0.78rem; color:#93c5fd; }
-    .score-wrap { min-width:130px; }
-    .score-top { display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px; }
-    .bar { height:7px; background:#1e293b; border-radius:999px; overflow:hidden; margin-bottom:8px; }
+    .bar { height:7px; background:#1e293b; border-radius:999px; overflow:hidden; margin:6px 0; }
     .bar-fill { height:100%; background:linear-gradient(90deg,var(--blue),var(--green)); }
-    .price-tag { font-weight:800; font-size:1rem; color:#fff; }
-    .actions { display:flex; flex-direction:column; gap:8px; min-width:125px; }
-    .btn-go { text-align:center; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; text-decoration:none; font-size:0.84rem; font-weight:700; padding:9px 12px; border-radius:9px; }
-    .cmp-label { display:flex; align-items:center; justify-content:center; gap:6px; font-size:0.78rem; color:var(--muted); cursor:pointer; }
+    .btn-go { display:block; text-align:center; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; text-decoration:none; font-size:0.84rem; font-weight:700; padding:9px 14px; border-radius:9px; }
     .ring { width:92px; height:92px; border-radius:50%; border:6px solid var(--green); display:grid; place-items:center; margin:12px auto; font-size:1.35rem; font-weight:800; color:var(--green); }
-    .cmp-drawer { background:var(--panel2); border:1px solid var(--blue); border-radius:14px; padding:16px; margin-bottom:16px; display:none; }
-    .cmp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:10px; }
-    .cmp-item { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:0.84rem; }
     footer { max-width:1240px; margin:0 auto; padding:20px; border-top:1px solid rgba(255,255,255,0.08); color:var(--muted); font-size:0.8rem; }
   </style>
 </head>
 <body>
   <header>
     <a href="/" class="brand"><div class="brand-icon">O</div><span>OptiMatch</span></a>
-    <div class="search-top"><input type="text" id="searchInput" oninput="renderTools()" placeholder="Search software..." /></div>
+    <div class="search-top"><input type="text" id="searchInput" oninput="render()" placeholder="Search software..." /></div>
     <div class="lang-box">
       <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
       <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
       <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
     </div>
   </header>
-
   <main class="layout">
     <aside class="box">
       <h2 id="t-filters">Advanced Filters</h2>
       <div class="field">
         <label><span id="t-budget">Max monthly budget</span> <strong id="budgetVal">$50</strong></label>
-        <input type="range" id="budgetFilter" min="5" max="60" value="50" oninput="renderTools()" />
+        <input type="range" id="budgetFilter" min="5" max="60" value="50" oninput="render()" />
       </div>
       <div class="field">
         <label id="t-cat">Category</label>
-        <select id="catFilter" onchange="renderTools()">
+        <select id="catFilter" onchange="render()">
           <option value="all" id="o-all">All Categories</option>
           <option value="writing" id="o-writing">Writing & AI</option>
           <option value="design" id="o-design">Design</option>
@@ -77,41 +66,19 @@
           <option value="productivity" id="o-prod">Productivity</option>
         </select>
       </div>
-      <div class="field">
-        <label id="t-usage">Usage Frequency</label>
-        <select id="usageFilter" onchange="renderTools()">
-          <option value="all" id="u-all">Any Frequency</option>
-          <option value="sporadic" id="u-spor">Sporadic</option>
-          <option value="weekly" id="u-week">Weekly</option>
-          <option value="daily" id="u-day">Daily</option>
-        </select>
-      </div>
-      <label class="check-row"><input type="checkbox" id="freeOnly" onchange="renderTools()" /><span id="t-freeonly">Free tier available only</span></label>
+      <label class="check-row"><input type="checkbox" id="freeOnly" onchange="render()" /><span id="t-freeonly">Free tier available only</span></label>
     </aside>
-
     <section>
-      <div class="cmp-drawer" id="cmpDrawer">
-        <strong id="t-cmptitle">Side-by-Side Comparison</strong>
-        <div class="cmp-grid" id="cmpGrid"></div>
-      </div>
-      <div class="results-head">
-        <strong id="resultsCount">12 tools found</strong>
-        <select id="sortFilter" onchange="renderTools()" style="width:auto;">
-          <option value="score" id="s-score">Sort: Highest ROI Score</option>
-          <option value="price" id="s-price">Sort: Lowest Price</option>
-        </select>
-      </div>
+      <div class="results-head"><strong id="resultsCount">6 tools found</strong></div>
       <div id="toolsList"></div>
     </section>
-
     <aside class="box" style="text-align:center;">
       <h3 id="t-profile">Your Ideal Match</h3>
-      <div class="ring" id="matchScore">94%</div>
+      <div class="ring" id="matchScore">96%</div>
       <p style="font-size:0.84rem;color:var(--muted);" id="t-pdesc">Algorithmic fit based on your current budget & usage filters.</p>
     </aside>
   </main>
-
   <footer><p id="t-foot"><strong>Affiliate Disclosure:</strong> OptiMatch is an independent comparison engine. Outbound links may generate commissions at zero extra cost to you.</p></footer>
-  <script src="./app.js"></script>
+  <script src="./engine.js"></script>
 </body>
 </html>

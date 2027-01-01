@@ -3,255 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OptiMatch — Smart Software, Travel & Insurance Decision Engine</title>
-  <meta name="description" content="Compare AI software, travel deals, and insurance plans with algorithmic precision. Zero fluff, transparent pricing, real ROI." />
+  <title>OptiMatch — AI & Software Calculator</title>
   <style>
-    :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --border: #1f293d;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --green: #10b981;
-    }
+    :root { --bg: #0b0f19; --card: #131a2a; --border: #1f293d; --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; --green: #10b981; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 0 16px;
-    }
-    header {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #fff;
-      text-decoration: none;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 0 16px; }
+    header { max-width: 1020px; margin: 0 auto; padding: 18px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; }
     .logo span { color: var(--accent); }
-    .lang-switcher {
-      display: flex;
-      gap: 6px;
-      background: var(--card);
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 48px 0 64px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      max-width: 780px;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-    .card-tag.soon { color: #f59e0b; }
-    .card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      padding: 12px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn.disabled {
-      background: #1f293d;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    footer {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 0 40px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .lang-switcher { display: flex; gap: 6px; background: var(--card); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-btn { background: transparent; border: none; color: var(--muted); font-weight: 600; font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    main { max-width: 1020px; margin: 0 auto; padding: 32px 0 56px; }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 24px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 24px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="range"] { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .top-row { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .price { font-weight: 700; color: var(--green); white-space: nowrap; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+    .btn { display: inline-block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 14px; border-radius: 8px; }
+    footer { max-width: 1020px; margin: 0 auto; padding: 20px 0 36px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
   <header>
-    <a href="/" class="logo">Opti<span>Match</span></a>
+    <div class="nav-left">
+      <a href="/" class="logo">Opti<span>Match</span></a>
+      <a href="/" class="back-link" id="t-back">← Home</a>
+    </div>
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
       <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
       <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
     </div>
   </header>
-
   <main>
-    <div class="badge" id="t-badge">Algorithmic Decision Engine</div>
-    <h1 id="t-title">Stop overpaying for tools, travel, and insurance.</h1>
-    <p class="subtitle" id="t-sub">Answer 4 quick questions about your budget and real usage. Our transparent scoring engine matches you with the highest-ROI option in seconds.</p>
-
-    <div class="grid">
-      <div class="card">
-        <div>
-          <div class="card-tag" id="t-c1-tag">Live Now • 12 Audited Tools</div>
-          <h2 id="t-c1-title">AI & Software Calculator</h2>
-          <p id="t-c1-desc">Compare real free-tier limits, monthly costs, and commercial rights across top AI writing, design, video, and productivity tools.</p>
-        </div>
-        <a href="/software-ai/" class="btn" id="t-c1-btn">Launch AI Calculator →</a>
+    <h1 id="t-title">AI & Software Calculator</h1>
+    <p class="subtitle" id="t-sub">Filter by budget, category, and usage frequency to rank the best-value tools.</p>
+    <section class="controls">
+      <div>
+        <label for="categoryFilter" id="t-cat-label">Category</label>
+        <select id="categoryFilter" onchange="renderTools()">
+          <option value="all" id="opt-all">All</option>
+          <option value="writing" id="opt-writing">Writing</option>
+          <option value="design" id="opt-design">Design</option>
+          <option value="image" id="opt-image">Image</option>
+          <option value="video" id="opt-video">Video</option>
+          <option value="productivity" id="opt-productivity">Productivity</option>
+        </select>
       </div>
-
-      <div class="card">
-        <div>
-          <div class="card-tag soon" id="t-c2-tag">Launching Next • Morocco & Global</div>
-          <h2 id="t-c2-title">Smart Travel Comparator</h2>
-          <p id="t-c2-desc">Find the best-value flights, hotels, and car rentals with hidden-fee alerts for local and international trips.</p>
-        </div>
-        <span class="btn disabled" id="t-c2-btn">In Development</span>
+      <div>
+        <label for="budgetFilter"><span id="t-budget-label">Max monthly price</span>: <strong id="budgetValue">$50</strong></label>
+        <input type="range" id="budgetFilter" min="5" max="60" step="1" value="50" oninput="renderTools()" />
       </div>
-
-      <div class="card">
-        <div>
-          <div class="card-tag soon" id="t-c3-tag">Launching Next • Morocco & Global</div>
-          <h2 id="t-c3-title">Insurance Value Matcher</h2>
-          <p id="t-c3-desc">Compare travel, auto, and health coverage transparently based on real deductible limits and claim speed.</p>
-        </div>
-        <span class="btn disabled" id="t-c3-btn">In Development</span>
+      <div>
+        <label for="usageFilter" id="t-usage-label">Usage frequency</label>
+        <select id="usageFilter" onchange="renderTools()">
+          <option value="all" id="opt-usage-all">Any</option>
+          <option value="sporadic" id="opt-sporadic">Sporadic</option>
+          <option value="weekly" id="opt-weekly">Weekly</option>
+          <option value="daily" id="opt-daily">Daily</option>
+        </select>
       </div>
-    </div>
+    </section>
+    <section class="grid" id="toolsGrid"></section>
   </main>
-
   <footer>
-    <p id="t-footer"><strong>Transparency & Affiliate Disclosure:</strong> OptiMatch is an independent comparison platform. Some outbound links may generate an affiliate commission at zero extra cost to you. Rankings are calculated strictly by objective user parameters.</p>
+    <p id="t-footer"><strong>Affiliate Disclosure:</strong> Outbound links may generate commissions at no extra cost to you.</p>
   </footer>
-
-  <script>
-    const translations = {
-      en: {
-        dir: "ltr",
-        badge: "Algorithmic Decision Engine",
-        title: "Stop overpaying for tools, travel, and insurance.",
-        sub: "Answer 4 quick questions about your budget and real usage. Our transparent scoring engine matches you with the highest-ROI option in seconds.",
-        c1Tag: "Live Now • 12 Audited Tools",
-        c1Title: "AI & Software Calculator",
-        c1Desc: "Compare real free-tier limits, monthly costs, and commercial rights across top AI writing, design, video, and productivity tools.",
-        c1Btn: "Launch AI Calculator →",
-        c2Tag: "Launching Next • Morocco & Global",
-        c2Title: "Smart Travel Comparator",
-        c2Desc: "Find the best-value flights, hotels, and car rentals with hidden-fee alerts for local and international trips.",
-        c2Btn: "In Development",
-        c3Tag: "Launching Next • Morocco & Global",
-        c3Title: "Insurance Value Matcher",
-        c3Desc: "Compare travel, auto, and health coverage transparently based on real deductible limits and claim speed.",
-        c3Btn: "In Development",
-        footer: "<strong>Transparency & Affiliate Disclosure:</strong> OptiMatch is an independent comparison platform. Some outbound links may generate an affiliate commission at zero extra cost to you. Rankings are calculated strictly by objective user parameters."
-      },
-      es: {
-        dir: "ltr",
-        badge: "Motor Algorítmico de Decisión",
-        title: "Deja de pagar de más por herramientas, viajes y seguros.",
-        sub: "Responde 4 preguntas rápidas sobre tu presupuesto y uso real. Nuestro motor transparente encuentra la opción más rentable en segundos.",
-        c1Tag: "Activo • 12 Herramientas Auditadas",
-        c1Title: "Calculadora de IA y Software",
-        c1Desc: "Compara límites gratuitos reales, precios mensuales y derechos comerciales entre las mejores herramientas de IA, diseño y productividad.",
-        c1Btn: "Abrir Calculadora de IA →",
-        c2Tag: "Próximamente • Marruecos e Internacional",
-        c2Title: "Comparador Inteligente de Viajes",
-        c2Desc: "Encuentra vuelos, hoteles y alquiler de coches al mejor precio real con alertas de comisiones ocultas.",
-        c2Btn: "En Desarrollo",
-        c3Tag: "Próximamente • Marruecos e Internacional",
-        c3Title: "Comparador de Seguros",
-        c3Desc: "Compara coberturas de viaje, coche y salud con total transparencia según franquicias reales y rapidez de respuesta.",
-        c3Btn: "En Desarrollo",
-        footer: "<strong>Aviso de Transparencia y Afiliación:</strong> OptiMatch es una plataforma independiente de comparación. Algunos enlaces externos pueden generar una comisión de afiliado sin coste adicional para ti. Las recomendaciones se calculan objetivamente según tus parámetros."
-      },
-      ar: {
-        dir: "rtl",
-        badge: "محرك القرار الذكي",
-        title: "توقف عن دفع مبالغ زائدة مقابل الأدوات والسفر والتأمين.",
-        sub: "أجب عن 4 أسئلة سريعة حول ميزانيتك واستخدامك الفعلي، وسيحدد محركنا الخوارزمي الخيار الأعلى قيمة لك في ثوانٍ.",
-        c1Tag: "متاح الآن • 12 أداة مُدققة",
-        c1Title: "حاسبة الذكاء الاصطناعي والبرمجيات",
-        c1Desc: "قارن بين حدود الخطط المجانية الفعلية والتكاليف الشهرية والحقوق التجارية لأفضل أدوات الكتابة والتصميم والفيديو والإنتاجية.",
-        c1Btn: "افتح حاسبة الذكاء الاصطناعي ←",
-        c2Tag: "قريباً • المغرب والعالم",
-        c2Title: "مقارن السفر الذكي",
-        c2Desc: "اكتشف أفضل عروض الرحلات الجوية والفنادق وتأجير السيارات مع تنبيهات الرسوم المخفية للرحلات المحلية والدولية.",
-        c2Btn: "قيد التطوير",
-        c3Tag: "قريباً • المغرب والعالم",
-        c3Title: "مقارن التأمين الشامل",
-        c3Desc: "قارن بين تأمين السفر والسيارات والصحة بشفافية تامة بناءً على حدود التحمل وسرعة التعويض.",
-        c3Btn: "قيد التطوير",
+  <script src="./app.js"></script>
+</body>
+</html>

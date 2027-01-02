@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://annihalilennasiri-star.github.io/global-ai-comparator/sitemap.xml

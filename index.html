@@ -49,7 +49,7 @@
     <a href="./" class="brand"><div class="brand-icon">O</div><span>OptiMatch</span></a>
     <nav>
       <a href="./software-ai/" id="n-soft">Software & AI</a>
-      <a href="#verticals" id="n-trav">Travel</a>
+      <a href="./travel/" id="n-trav">Travel</a>
       <a href="#verticals" id="n-ins">Insurance</a>
     </nav>
     <div class="lang-box">
@@ -58,7 +58,6 @@
       <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
     </div>
   </header>
-
   <main class="container">
     <section class="hero">
       <div>
@@ -70,7 +69,7 @@
           <span class="trust-pill" id="t-p3">EN / ES / AR</span>
         </div>
         <form class="search-bar" onsubmit="goSearch(event)">
-          <input type="text" id="heroSearch" placeholder="Search Canva, ChatGPT, ElevenLabs, Video..." />
+          <input type="text" id="heroSearch" placeholder="Search Canva, ChatGPT, Nador flights, Hotels..." />
           <button type="submit" id="t-sbtn">Search</button>
         </form>
       </div>
@@ -79,13 +78,12 @@
         <strong id="t-engine">OptiMatch Decision Engine</strong>
         <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;" id="t-edesc">Real-time Free-Tier & ROI auditing</p>
         <div class="mini-stats">
-          <div class="stat-box"><strong>12</strong><span id="t-st1">Audited Tools</span></div>
+          <div class="stat-box"><strong>16</strong><span id="t-st1">Audited Engines</span></div>
           <div class="stat-box"><strong>3</strong><span id="t-st2">Languages</span></div>
           <div class="stat-box"><strong>&lt;0.1s</strong><span id="t-st3">Match Speed</span></div>
         </div>
       </div>
     </section>
-
     <section class="cards-grid" id="verticals">
       <a href="./software-ai/" class="module-card">
         <div>
@@ -95,14 +93,14 @@
         </div>
         <span class="cta-text" id="c1-b">Open Comparator -></span>
       </a>
-      <div class="module-card">
+      <a href="./travel/" class="module-card">
         <div>
-          <span class="tag soon" id="c2-tag">Next Module • Morocco & Global</span>
+          <span class="tag" id="c2-tag">Live Now • Morocco & Global</span>
           <h2 id="c2-t">Smart Travel Comparator</h2>
-          <p id="c2-d">Compare flights, hotels, and car rentals with transparent total pricing and zero hidden fees.</p>
+          <p id="c2-d">Compare flights, hotels, eSIM, and car rentals with transparent total pricing and zero hidden fees.</p>
         </div>
-        <span class="cta-text" style="color:var(--muted);" id="c2-b">Coming Soon</span>
-      </div>
+        <span class="cta-text" id="c2-b">Open Travel -></span>
+      </a>
       <div class="module-card">
         <div>
           <span class="tag soon" id="c3-tag">Next Module • Morocco & Global</span>
@@ -121,7 +119,6 @@
       </a>
     </section>
   </main>
-
   <footer>
     <p id="t-foot"><strong>Affiliate Disclosure:</strong> OptiMatch is an independent comparison engine. Outbound links may generate commissions at zero extra cost to you.</p>
   </footer>

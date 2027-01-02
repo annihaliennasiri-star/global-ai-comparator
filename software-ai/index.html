@@ -1,76 +1,84 @@
-        <select id="usageFilter" onchange="renderTools()">
-          <option value="all" id="u-all">Any Frequency</option>
-          <option value="sporadic" id="u-spor">Sporadic</option>
-          <option value="weekly" id="u-week">Weekly</option>
-          <option value="daily" id="u-day">Daily</option>
-        </select>
-      </div>
-
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiMatch — AI & Software Decision Engine</title>
+  <style>
+    :root { --bg:#070b14; --panel:#0f1626; --panel2:#151f36; --border:#233152; --text:#f8fafc; --muted:#94a3b8; --blue:#3b82f6; --purple:#7c3aed; --green:#10b981; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 80% 5%, rgba(124,58,237,0.15), transparent 45%), var(--bg); color:var(--text); line-height:1.5; }
+    header { max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; font-size:1.15rem; }
+    .brand-icon { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--blue),var(--purple)); display:grid; place-items:center; font-weight:900; }
+    .search-top { flex:1; min-width:200px; max-width:420px; display:flex; background:var(--panel); border:1px solid var(--border); padding:5px 10px; border-radius:10px; }
+    .search-top input { width:100%; background:transparent; border:none; color:#fff; padding:6px; outline:none; font-size:0.9rem; }
+    .lang-box { display:flex; gap:4px; background:var(--panel); padding:4px; border-radius:8px; border:1px solid var(--border); }
+    .lang-btn { background:transparent; border:none; color:var(--muted); font-size:0.78rem; font-weight:700; padding:5px 9px; border-radius:6px; cursor:pointer; }
+    .lang-btn.active { background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; }
+    .layout { max-width:1240px; margin:0 auto; padding:22px 20px 60px; display:grid; grid-template-columns:260px 1fr 250px; gap:20px; align-items:start; }
+    @media(max-width:980px){ .layout { grid-template-columns:1fr; } }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .field { margin-bottom:14px; }
+    .field label { display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted); margin-bottom:6px; }
+    select, input[type="range"] { width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff; }
+    .tool-row { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; display:grid; grid-template-columns:46px 1fr auto; gap:14px; align-items:center; }
+    @media(max-width:640px){ .tool-row { grid-template-columns:1fr; } }
+    .tool-badge { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#1e3a8a,#4c1d95); display:grid; place-items:center; font-weight:800; color:#93c5fd; }
+    .pill-free { font-size:0.7rem; padding:2px 8px; border-radius:999px; background:rgba(16,185,129,0.15); color:var(--green); font-weight:700; }
+    .desc { font-size:0.84rem; color:var(--muted); margin:4px 0; }
+    .free-note { font-size:0.78rem; color:#93c5fd; margin-top:4px; }
+    .btn-go { display:inline-block; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; text-decoration:none; font-size:0.82rem; font-weight:700; padding:8px 14px; border-radius:9px; }
+    .ring { width:92px; height:92px; border-radius:50%; border:6px solid var(--green); display:grid; place-items:center; margin:12px auto; font-size:1.35rem; font-weight:800; color:var(--green); }
+    footer { max-width:1240px; margin:0 auto; padding:20px; border-top:1px solid rgba(255,255,255,0.08); color:var(--muted); font-size:0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../" class="brand"><div class="brand-icon">O</div><span>OptiMatch</span></a>
+    <div class="search-top"><input type="text" id="searchInput" oninput="render()" placeholder="Search software..." /></div>
+    <div class="lang-box">
+      <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+      <button class="lang-btn" onclick="setLang('ar')" id="btn-ar">العربية</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="box">
+      <h2 id="t-filters" style="font-size:1rem;margin-bottom:14px;">Advanced Filters</h2>
       <div class="field">
-        <label id="t-skill">Your Experience Level</label>
-        <select id="skillFilter" onchange="renderTools()">
-          <option value="all" id="sk-all">Any Level</option>
-          <option value="1" id="sk-1">Beginner (Easy to use)</option>
-          <option value="2" id="sk-2">Intermediate</option>
-          <option value="3" id="sk-3">Advanced / Pro</option>
+        <label><span id="t-budget">Max monthly budget</span><strong id="budgetVal">$50</strong></label>
+        <input type="range" id="budgetFilter" min="0" max="60" value="50" oninput="render()" />
+      </div>
+      <div class="field">
+        <label id="t-cat">Category</label>
+        <select id="catFilter" onchange="render()">
+          <option value="all" id="o-all">All Categories</option>
+          <option value="writing" id="o-writing">Writing & AI</option>
+          <option value="design" id="o-design">Design</option>
+          <option value="image" id="o-image">Image AI</option>
+          <option value="video" id="o-video">Video & Audio</option>
+          <option value="productivity" id="o-prod">Productivity</option>
         </select>
       </div>
-
-      <label class="check-row">
-        <input type="checkbox" id="freeOnly" onchange="renderTools()" />
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#cbd5e1;cursor:pointer;">
+        <input type="checkbox" id="freeOnly" onchange="render()" />
         <span id="t-freeonly">Free tier available only</span>
       </label>
-
-      <label class="check-row">
-        <input type="checkbox" id="commOnly" onchange="renderTools()" />
-        <span id="t-common">Commercial rights on free plan</span>
-      </label>
     </aside>
-
     <section>
-      <div class="cmp-drawer" id="cmpDrawer">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong id="t-cmptitle">Side-by-Side Comparison (Max 3)</strong>
-          <button onclick="clearCompare()" id="t-cmpclear" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:6px;cursor:pointer;font-size:0.75rem;">Clear</button>
-        </div>
-        <div class="cmp-grid" id="cmpGrid"></div>
-      </div>
-
-      <div class="results-head">
-        <strong id="resultsCount">0 tools found</strong>
-        <select id="sortFilter" onchange="renderTools()" style="width:auto;">
-          <option value="score" id="s-score">Sort: Highest Compatibility</option>
-          <option value="savings" id="s-savings">Sort: Highest Monthly Savings</option>
-          <option value="price" id="s-price">Sort: Lowest Price</option>
-        </select>
-      </div>
-
+      <div style="margin-bottom:12px;"><strong id="resultsCount">0 tools found</strong></div>
       <div id="toolsList"></div>
     </section>
-
     <aside class="box" style="text-align:center;">
-      <h3 id="t-profile">Your Ideal Match</h3>
+      <h3 id="t-profile" style="font-size:1rem;">Your Ideal Match</h3>
       <div class="ring" id="matchScore">0%</div>
-      <p style="font-size:0.82rem;color:var(--muted);" id="t-pdesc">Top compatibility score based on your budget, usage & skill filters.</p>
-
-      <div class="stat-card">
-        <span id="t-sav-lbl">Estimated Monthly Savings (Top Pick)</span>
-        <strong id="topSavings">$0 / mo</strong>
-      </div>
-
-      <div class="stat-card">
-        <span id="t-avg-lbl">Average Price in Selection</span>
-        <strong id="avgPrice">$0 / mo</strong>
-      </div>
-
-      <div class="chart-box" id="savingsChart"></div>
+      <p style="font-size:0.82rem;color:var(--muted);" id="t-pdesc">Algorithmic fit based on your current budget & usage filters.</p>
     </aside>
   </main>
-
   <footer>
     <p id="t-foot"><strong>Affiliate Disclosure:</strong> OptiMatch is an independent comparison engine. Outbound links may generate commissions at zero extra cost to you.</p>
   </footer>
-
-  <script src="./app.js"></script>
+  <script src="./engine.js"></script>
 </body>
 </html>

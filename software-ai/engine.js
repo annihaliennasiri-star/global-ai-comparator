@@ -1,6 +1,11 @@
 const UI = {
   en: {
     dir: "ltr",
+    engTitle: "OptiMatch AI Decision Engine — Tell us your goal",
+    engPh: "e.g. Edit videos for social media free, or write articles with privacy...",
+    engBtn: "Find Best Match",
+    engFound: "Detected profile:",
+    engReset: "Showing all 12 audited tools.",
     filters: "Advanced Filters",
     budget: "Max monthly budget",
     cat: "Category",
@@ -12,16 +17,33 @@ const UI = {
     oProd: "Productivity",
     freeOnly: "Free tier available only",
     profile: "Your Ideal Match",
-    pdesc: "Algorithmic fit based on your current budget & usage filters.",
+    pdesc: "Objective score based on your budget, free tier & real market savings.",
     found: "tools found",
     perMo: "/mo",
+    perYr: "/yr",
     freeTag: "Free Tier",
-    visit: "Visit Official Site ->",
-    searchPh: "Search software...",
-    foot: "<strong>Affiliate Disclosure:</strong> OptiMatch is an independent comparison engine. Outbound links may generate commissions at zero extra cost to you."
+    commOk: "Commercial OK",
+    commNo: "No Free Commercial",
+    trainsWarn: "Trains on your data",
+    gainLbl: "+ What you gain:",
+    lossLbl: "- Trade-off:",
+    noLoss: "No data-training penalty or commercial block on free plan.",
+    antiBuy: "Anti-Overpay Shield: Start with $0 free plan before paying",
+    savePrefix: "Save",
+    visit: "Get Official Offer ->",
+    compare: "Compare",
+    cmpTitle: "Side-by-Side Comparison (Max 3)",
+    cmpClear: "Clear",
+    searchPh: "Search software, goal, or free plan...",
+    foot: "<strong>Affiliate Disclosure:</strong> OptiMatch is an independent decision engine. Outbound links may earn commissions at zero extra cost to you."
   },
   es: {
     dir: "ltr",
+    engTitle: "OptiMatch Decision Engine — Dinos qué quieres lograr",
+    engPh: "Ej: Editar vídeos para redes gratis, o escribir artículos cuidando privacidad...",
+    engBtn: "Encontrar Mejor Opción",
+    engFound: "Perfil detectado:",
+    engReset: "Mostrando las 12 herramientas auditadas.",
     filters: "Filtros Avanzados",
     budget: "Presupuesto mensual máx.",
     cat: "Categoría",
@@ -33,16 +55,33 @@ const UI = {
     oProd: "Productividad",
     freeOnly: "Solo con plan gratuito",
     profile: "Tu Coincidencia Ideal",
-    pdesc: "Ajuste algorítmico según tu presupuesto y filtros actuales.",
+    pdesc: "Puntuación objetiva según presupuesto, plan gratis y ahorro real.",
     found: "herramientas encontradas",
     perMo: "/mes",
+    perYr: "/año",
     freeTag: "Plan Gratis",
-    visit: "Ver Sitio Oficial ->",
-    searchPh: "Buscar software...",
-    foot: "<strong>Transparencia de Afiliación:</strong> OptiMatch es un motor de comparación independiente. Los enlaces externos pueden generar comisiones sin coste extra para ti."
+    commOk: "Uso Comercial OK",
+    commNo: "Sin Uso Comercial Gratis",
+    trainsWarn: "Entrena con tus datos",
+    gainLbl: "+ Qué ganas:",
+    lossLbl: "- Qué pierdes:",
+    noLoss: "Sin entrenamiento con tus datos ni bloqueo comercial en plan gratis.",
+    antiBuy: "Escudo Anti-Sobrecompra: Empieza en plan 0 $ antes de pagar",
+    savePrefix: "Ahorras",
+    visit: "Ver Oferta Oficial ->",
+    compare: "Comparar",
+    cmpTitle: "Comparador Lado a Lado (Máx. 3)",
+    cmpClear: "Limpiar",
+    searchPh: "Buscar software, objetivo o plan gratis...",
+    foot: "<strong>Transparencia de Afiliación:</strong> OptiMatch es un motor de decisión independiente. Los enlaces externos pueden generar comisiones sin coste extra para ti."
   },
   ar: {
     dir: "rtl",
+    engTitle: "محرك قرارات OptiMatch — أخبرنا بهدفك",
+    engPh: "مثال: تعديل فيديو مجاناً أو كتابة مقالات مع حماية الخصوصية...",
+    engBtn: "اكتشف الخيار الأفضل",
+    engFound: "الملف المكتشف:",
+    engReset: "عرض جميع الأدوات المدققة (12).",
     filters: "فلاتر متقدمة",
     budget: "أقصى ميزانية شهرية",
     cat: "الفئة",
@@ -54,21 +93,72 @@ const UI = {
     oProd: "الإنتاجية",
     freeOnly: "خطة مجانية متاحة فقط",
     profile: "تطابقك المثالي",
-    pdesc: "توافق خوارزمي بناءً على ميزانيتك وفلاتر الاستخدام الحالية.",
+    pdesc: "تقييم موضوعي بناءً على الميزانية والخطة المجانية والتوفير الشهري.",
     found: "أداة متاحة",
     perMo: "/شهر",
+    perYr: "/سنة",
     freeTag: "خطة مجانية",
-    visit: "زيارة الموقع الرسمي ->",
-    searchPh: "ابحث عن برنامج...",
-    foot: "<strong>إفصاح الشراكة:</strong> OptiMatch محرك مقارنة مستقل. قد تحقق الروابط الخارجية عمولات دون أي تكلفة إضافية عليك."
+    commOk: "استخدام تجاري متاح",
+    commNo: "بدون استخدام تجاري مجاني",
+    trainsWarn: "يدرّب النماذج ببياناتك",
+    gainLbl: "+ ما تكسبه:",
+    lossLbl: "- ما تخسره:",
+    noLoss: "لا يستخدم بياناتك للتدريب ولا يقيد الاستخدام التجاري المجاني.",
+    antiBuy: "درع منع الشراء الزائد: ابدأ بالخطة المجانية 0$ قبل الدفع",
+    savePrefix: "توفير",
+    visit: "احصل على العرض الرسمي ->",
+    compare: "مقارنة",
+    cmpTitle: "مقارنة جنباً إلى جنب (حد أقصى 3)",
+    cmpClear: "مسح",
+    searchPh: "ابحث عن برنامج أو هدف أو خطة مجانية...",
+    foot: "<strong>إفصاح الشراكة:</strong> OptiMatch محرك قرارات مستقل. قد تحقق الروابط الخارجية عمولات دون أي تكلفة إضافية عليك."
   }
 };
 
 let currentLang = localStorage.getItem("optimatch_lang") || "en";
-let toolsData = [];
+let toolsData = new Array();
+let compareIds = new Array();
+
+(function injectSmartModules() {
+  const brand = document.querySelector("header a.brand");
+  if (brand) brand.setAttribute("href", "../");
+
+  const main = document.querySelector("main.layout");
+  if (main && !document.getElementById("omEngineBox")) {
+    const banner = document.createElement("section");
+    banner.id = "omEngineBox";
+    banner.style.cssText = "max-width:1240px;margin:18px auto 0;padding:0 20px;";
+    banner.innerHTML = `
+      <div style="background:linear-gradient(145deg,#0f1626,#151f36);border:1px solid #3b82f6;border-radius:16px;padding:16px;">
+        <strong id="om-eng-title" style="font-size:0.95rem;color:#fff;"></strong>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <input type="text" id="omGoalInput" style="flex:1;min-width:210px;background:#070b14;border:1px solid #233152;color:#fff;padding:10px 12px;border-radius:10px;outline:none;font-size:0.9rem;" />
+          <button type="button" id="om-eng-btn" onclick="runDecisionEngine()" style="background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;"></button>
+        </div>
+        <div id="omGoalStatus" style="margin-top:8px;font-size:0.8rem;color:#93c5fd;"></div>
+      </div>
+    `;
+    main.parentNode.insertBefore(banner, main);
+  }
+
+  const list = document.getElementById("toolsList");
+  if (list && !document.getElementById("omCmpDrawer")) {
+    const drawer = document.createElement("div");
+    drawer.id = "omCmpDrawer";
+    drawer.style.cssText = "display:none;background:#151f36;border:1px solid #3b82f6;border-radius:14px;padding:14px;margin-bottom:14px;";
+    drawer.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="om-cmp-title" style="font-size:0.9rem;"></strong>
+        <button type="button" id="om-cmp-clear" onclick="clearCompare()" style="background:transparent;border:1px solid #233152;color:#94a3b8;padding:3px 8px;border-radius:6px;cursor:pointer;font-size:0.75rem;"></button>
+      </div>
+      <div id="omCmpGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;"></div>
+    `;
+    list.parentNode.insertBefore(drawer, list);
+  }
+})();
 
 function setLang(lang) {
-  currentLang = UI[lang] ? lang : "en";
+  currentLang = UI.hasOwnProperty(lang) ? lang : "en";
   const t = UI[currentLang];
   document.documentElement.lang = currentLang;
   document.documentElement.dir = t.dir;
@@ -79,6 +169,10 @@ function setLang(lang) {
   if (btn) btn.classList.add("active");
 
   const texts = {
+    "om-eng-title": t.engTitle,
+    "om-eng-btn": t.engBtn,
+    "om-cmp-title": t.cmpTitle,
+    "om-cmp-clear": t.cmpClear,
     "t-filters": t.filters,
     "t-budget": t.budget,
     "t-cat": t.cat,
@@ -101,96 +195,57 @@ function setLang(lang) {
   const search = document.getElementById("searchInput");
   if (search) search.placeholder = t.searchPh;
 
+  const goalIn = document.getElementById("omGoalInput");
+  if (goalIn) goalIn.placeholder = t.engPh;
+
   const foot = document.getElementById("t-foot");
   if (foot) foot.innerHTML = t.foot;
 
   render();
 }
 
-function render() {
+function runDecisionEngine() {
   const t = UI[currentLang];
-  const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-  const maxPrice = Number(document.getElementById("budgetFilter")?.value ?? 50);
-  const cat = document.getElementById("catFilter")?.value || "all";
-  const freeOnly = Boolean(document.getElementById("freeOnly")?.checked);
+  const raw = (document.getElementById("omGoalInput")?.value || "").trim().toLowerCase();
+  const catEl = document.getElementById("catFilter");
+  const freeEl = document.getElementById("freeOnly");
+  const budgetEl = document.getElementById("budgetFilter");
+  const statusEl = document.getElementById("omGoalStatus");
 
-  const bVal = document.getElementById("budgetVal");
-  if (bVal) bVal.textContent = "$" + maxPrice;
+  if (!raw) {
+    if (catEl) catEl.value = "all";
+    if (freeEl) freeEl.checked = false;
+    if (budgetEl) budgetEl.value = "50";
+    if (statusEl) statusEl.textContent = t.engReset;
+    render();
+    return;
+  }
 
-  const filtered = toolsData.filter(item => {
-    if (cat !== "all" && item.category !== cat) return false;
-    if (Number(item.monthly_price) > maxPrice) return false;
-    if (freeOnly && !item.has_free_tier) return false;
-    if (q && !`${item.name} ${item.tagline || ""} ${item.free_tier_reality || ""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
+  const detected = new Array();
+  if (/(video|audio|voice|voz|podcast|editar|vídeo|فيديو|صوت)/.test(raw)) {
+    if (catEl) catEl.value = "video";
+    detected.push(t.oVideo);
+  } else if (/(image|photo|art|logo|imagen|foto|صور)/.test(raw)) {
+    if (catEl) catEl.value = "image";
+    detected.push(t.oImage);
+  } else if (/(design|ui|ux|post|social|diseñ|redes|تصميم)/.test(raw)) {
+    if (catEl) catEl.value = "design";
+    detected.push(t.oDesign);
+  } else if (/(write|writing|blog|copy|text|code|escrib|texto|redact|مقال|كتابة)/.test(raw)) {
+    if (catEl) catEl.value = "writing";
+    detected.push(t.oWriting);
+  } else if (/(note|task|doc|wiki|organi|productiv|nota|tarea|إنتاجية)/.test(raw)) {
+    if (catEl) catEl.value = "productivity";
+    detected.push(t.oProd);
+  } else if (catEl) {
+    catEl.value = "all";
+  }
 
-  const count = document.getElementById("resultsCount");
-  if (count) count.textContent = `${filtered.length} ${t.found}`;
+  if (/(free|gratis|0|sin pagar|no pagar|مجان)/.test(raw)) {
+    if (freeEl) freeEl.checked = true;
+    detected.push(t.freeOnly);
+  }
 
-  const scoreEl = document.getElementById("matchScore");
-  if (scoreEl) scoreEl.textContent = filtered.length > 0 ? "96%" : "0%";
-
-  const list = document.getElementById("toolsList");
-  if (!list) return;
-  list.innerHTML = "";
-
-  filtered.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "tool-row";
-
-    const badge = document.createElement("div");
-    badge.className = "tool-badge";
-    badge.textContent = (item.name || "?").charAt(0).toUpperCase();
-
-    const info = document.createElement("div");
-    const title = document.createElement("div");
-    title.style.fontWeight = "700";
-    title.textContent = item.name + " ";
-    if (item.has_free_tier) {
-      const pill = document.createElement("span");
-      pill.className = "pill-free";
-      pill.textContent = t.freeTag;
-      title.appendChild(pill);
-    }
-
-    const desc = document.createElement("p");
-    desc.className = "desc";
-    desc.textContent = item.tagline || "";
-
-    const freeNote = document.createElement("p");
-    freeNote.className = "free-note";
-    freeNote.textContent = item.free_tier_reality || "";
-
-    info.append(title, desc, freeNote);
-
-    const right = document.createElement("div");
-    right.style.textAlign = "center";
-    const price = document.createElement("div");
-    price.style.fontWeight = "800";
-    price.style.marginBottom = "6px";
-    price.textContent = "$" + item.monthly_price + t.perMo;
-
-    const btn = document.createElement("a");
-    btn.className = "btn-go";
-    btn.href = item.affiliate_url || "#";
-    btn.target = "_blank";
-    btn.rel = "noopener noreferrer sponsored";
-    btn.textContent = t.visit;
-
-    right.append(price, btn);
-    row.append(badge, info, right);
-    list.appendChild(row);
-  });
-}
-
-fetch("./tools.json")
-  .then(r => r.json())
-  .then(data => {
-    toolsData = Array.isArray(data) ? data : [];
-    setLang(currentLang);
-  })
-  .catch(() => {
-    toolsData = [];
-    setLang(currentLang);
-  });
+  const numMatch = raw.match(/(\d+)/);
+  if (numMatch && budgetEl) {
+    const val = Math.min(60, Math.max(0, Number(numMatch.at(1))));
